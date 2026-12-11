@@ -22,15 +22,15 @@ An expansion opportunity is a gap plus a need: something the account does not ow
 - **Every fact has a source** (call, email, ticket, deal, signal, metric). Quote people only word for word, from `list_transcript_quotes` or an email.
 - **Visible accounts only.** You see the accounts this connection can see. Say so when a total or a ranking depends on it.
 - **Never write** an internal id (a UUID), a price, a discount, a date nobody gave you, or a commitment on the customer's behalf. Use only email addresses a tool returned.
-- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `create_or_update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
+- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
 
 ## Read the evidence
 
 1. **What is sold:** `list_deals` across the workspace, paging with offset, for the products and modules the deals name. `search_help_articles` only confirms what a module does. Deals name no products: ask the user for the catalog. Never invent a module name.
-2. **Scope:** one account (find it with `list_accounts`), or the book via `read_account` without account_id, top 25 by ARR unless the user names others. Say which you covered.
+2. **Scope:** one account (find it with `list_accounts`), or the book via `list_accounts` with limit 100, top 25 by ARR unless the user names others. Say which you covered.
 3. **Per account:**
-   - what they own: `list_account_deals`
-   - what they need: `list_key_outcomes`, `list_friction_items`, `list_adoption_blockers`, `search_superbrain` with a query about requests for things they do not have
+   - what they own: `list_deals`
+   - what they need: `list_key_outcomes`, `list_friction_items`, `list_adoption_blockers`, `search_memory` with a query about requests for things they do not have
    - usage: `list_metrics` with category upsell_signal and slugs_only, then `list_metric_snapshots` per slug (across_accounts to rank the book on one metric)
    - readiness: `read_account_health`, `list_signals`
 

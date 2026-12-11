@@ -21,18 +21,18 @@ Which renewals need attention, in what order, and what to do about each. The ran
 - **Every fact has a source** (call, email, ticket, deal, signal, metric). Quote people only word for word, from `list_transcript_quotes` or an email.
 - **Visible accounts only.** You see the accounts this connection can see. Say so when a total or a ranking depends on it.
 - **Never write** an internal id (a UUID), a price, a discount, a date nobody gave you, or a commitment on the customer's behalf. Use only email addresses a tool returned.
-- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `create_or_update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
+- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
 
 ## Read the evidence
 
 1. **Window:** the user's, else the next 120 days. For one account, find it with `list_accounts` and go to step 3.
-2. **The book:** `read_account` without account_id. Say how many accounts came back; if the book looks larger, ask the user to narrow by owner or segment. Keep accounts whose renewal date is in the window. List separately, without judging them: no renewal date, and date already passed ("check the CRM": it may have auto-renewed or be stale).
+2. **The book:** `list_accounts` with limit 100; each account carries its owner, ARR and contract_end_date. Say how many accounts came back against its total; if the book looks larger, ask the user to narrow by owner or segment. Keep accounts whose renewal date is in the window. List separately, without judging them: no renewal date, and date already passed ("check the CRM": it may have auto-renewed or be stale).
 3. **Health:** `read_account_health` with account_ids, in batches.
 4. **Per account:**
    - open risks: `list_signals` (`read_signal` for each critical one), `list_adoption_blockers`
    - sponsor: `list_stakeholders`
    - value: `list_key_outcomes`, and `list_metric_snapshots` with the slugs that track those outcomes
-   - commercial: `list_account_deals`
+   - commercial: `list_deals`
 
 ## What counts
 

@@ -22,15 +22,15 @@ Relationships fail quietly: one contact, a sponsor who stopped replying, a champ
 - **Every fact has a source** (call, email, ticket, deal, signal, metric). Quote people only word for word, from `list_transcript_quotes` or an email.
 - **Visible accounts only.** You see the accounts this connection can see. Say so when a total or a ranking depends on it.
 - **Never write** an internal id (a UUID), a price, a discount, a date nobody gave you, or a commitment on the customer's behalf. Use only email addresses a tool returned.
-- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `create_or_update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
+- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
 
 ## Read the evidence
 
-1. **Scope:** one account (find it with `list_accounts`), or the book via `read_account` without account_id, highest ARR first. Above 25 accounts, stop and say how many you checked. `read_org_tree` without account_id lists the least-covered accounts first, where the org tree is on.
+1. **Scope:** one account (find it with `list_accounts`), or the book via `list_accounts` with limit 100, highest ARR first. Above 25 accounts, stop and say how many you checked. `read_org_tree` without account_id lists the least-covered accounts first, where the org tree is on.
 2. **Per account:**
    - who matters: `list_stakeholders` (sponsor status, sentiment, quotes), `read_org_tree` (personas nobody fills)
    - last contact per key person: `list_call_analyses` (people on each call), `list_meetings` with filter past and limit 50, `list_emails` with limit 20. Say when a person cannot be matched to any contact.
-   - change at their company: `read_external_signals` (leadership changes, headcount, hiring)
+   - change at their company: `list_external_signals` (leadership changes, headcount, hiring)
 
 ## What counts
 

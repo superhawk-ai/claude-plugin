@@ -23,7 +23,7 @@ The general way to answer a question about a customer from Superhawk. It reads t
 - **Every fact has a source** (call, email, ticket, deal, signal, metric). Quote people only word for word, from `list_transcript_quotes` or an email.
 - **Visible accounts only.** You see the accounts this connection can see. Say so when a total or a ranking depends on it.
 - **Never write** an internal id (a UUID), a price, a discount, a date nobody gave you, or a commitment on the customer's behalf. Use only email addresses a tool returned.
-- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `create_or_update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
+- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
 
 ## Steps
 
@@ -34,12 +34,12 @@ The general way to answer a question about a customer from Superhawk. It reads t
 |---|---|
 | Health and usage | `read_account_health`, then `list_metrics` and `list_metric_snapshots` with the slugs that answer it |
 | Goals | `list_key_outcomes`, `list_implementation_plans` |
-| Risks | `list_signals`, `list_friction_items`, `list_adoption_blockers`, `read_external_signals` |
+| Risks | `list_signals`, `list_friction_items`, `list_adoption_blockers`, `list_external_signals` |
 | Open work | `list_tasks`, `list_action_items` |
 | People | `list_account_owners`, `list_stakeholders`, `read_org_tree` |
 | Conversations | `list_meetings`, `read_meeting_brief`, `list_emails`, `list_call_analyses`, `list_transcript_quotes` |
-| Support and deals | `list_support_tickets`, `list_account_deals` |
-| Anything else | `search_superbrain` |
+| Support and deals | `list_support_tickets`, `list_deals` |
+| Anything else | `search_memory` |
 
 3. **Ranking or comparing accounts on a metric** uses `list_metric_snapshots` with across_accounts and that metric's slug, never search.
 4. **An empty read** is not the answer: read the next relevant source, and say which parts had no data.

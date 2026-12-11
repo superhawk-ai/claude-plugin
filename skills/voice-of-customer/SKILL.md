@@ -22,13 +22,13 @@ What the whole book is telling the product team, ranked by how much revenue and 
 - **Every fact has a source** (call, email, ticket, deal, signal, metric). Quote people only word for word, from `list_transcript_quotes` or an email.
 - **Visible accounts only.** You see the accounts this connection can see. Say so when a total or a ranking depends on it.
 - **Never write** an internal id (a UUID), a price, a discount, a date nobody gave you, or a commitment on the customer's behalf. Use only email addresses a tool returned.
-- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `create_or_update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
+- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
 
 ## Read the evidence
 
 1. **Friction and blockers:** `list_friction_items` and `list_adoption_blockers` without account_id, per_page 100, paging until a page comes back short; add severity or type filters if the user asks. Stop at 10 pages and say what was cut.
-2. **Both empty:** check `list_call_analyses`. No calls means no call source; calls with nothing extracted means nothing to roll up from calls. Then use `list_support_tickets` (days=90, limit 200) and `search_superbrain`, and say the rollup covers only those.
-3. **ARR and owner per account:** `read_account` without account_id.
+2. **Both empty:** check `list_call_analyses`. No calls means no call source; calls with nothing extracted means nothing to roll up from calls. Then use `list_support_tickets` (days=90, limit 200) and `search_memory`, and say the rollup covers only those.
+3. **ARR and owner per account:** `list_accounts` with limit 100.
 4. **Quotes:** `list_transcript_quotes` with the theme's keywords for the two largest accounts in it, customer lines only.
 
 ## What counts

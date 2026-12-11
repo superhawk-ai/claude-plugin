@@ -22,15 +22,15 @@ Handoffs are where context dies. This brief carries over what was sold and promi
 - **Every fact has a source** (call, email, ticket, deal, signal, metric). Quote people only word for word, from `list_transcript_quotes` or an email.
 - **Visible accounts only.** You see the accounts this connection can see. Say so when a total or a ranking depends on it.
 - **Never write** an internal id (a UUID), a price, a discount, a date nobody gave you, or a commitment on the customer's behalf. Use only email addresses a tool returned.
-- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `create_or_update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
+- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
 
 ## Read the evidence
 
 1. **Find the account** with `list_accounts`, searching by the name the user gave. Several matches: ask which one. None: say so and stop. **Kind:** if unclear, ask whether this is sales to CS (leans on the deal and sales calls) or a CSM change (leans on account history).
-2. **Sold:** `list_account_deals`. **Promised:** `list_call_analyses`, `list_transcript_quotes` (commitments, timelines, preferences, in their words), `list_key_outcomes`, `list_implementation_plans`.
+2. **Sold:** `list_deals`. **Promised:** `list_call_analyses`, `list_transcript_quotes` (commitments, timelines, preferences, in their words), `list_key_outcomes`, `list_implementation_plans`.
 3. **People:** `list_stakeholders`, `read_org_tree`; the owner from `list_accounts` ("no owner recorded" if blank).
 4. **What we owe:** `list_action_items` with status `open` and `overdue`; `list_tasks` with states pending, awaiting_approval, approved and in_progress.
-5. **History:** `list_tasks` with states done and cancelled, `list_support_tickets` with days=365, `list_friction_items`, `list_signals`, and `search_superbrain` for past escalations and resolved issues.
+5. **History:** `list_tasks` with states done and cancelled, `list_support_tickets` with days=365, `list_friction_items`, `list_signals`, and `search_memory` for past escalations and resolved issues.
 6. **The relationship:** `list_meetings` with filter past and limit 30, `list_emails` with limit 20, `read_meeting_brief`.
 
 ## Write it

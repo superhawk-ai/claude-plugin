@@ -22,17 +22,17 @@ The book of business a CS leader reads every week without logging in: per CSM, w
 - **Every fact has a source** (call, email, ticket, deal, signal, metric). Quote people only word for word, from `list_transcript_quotes` or an email.
 - **Visible accounts only.** You see the accounts this connection can see. Say so when a total or a ranking depends on it.
 - **Never write** an internal id (a UUID), a price, a discount, a date nobody gave you, or a commitment on the customer's behalf. Use only email addresses a tool returned.
-- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `create_or_update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
+- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
 
 ## Read the evidence
 
 1. **Owners:** `list_account_owners` with limit 100, paging with offset until done.
-2. **Accounts:** `read_account` without account_id, for ARR and renewal date. Group by owner; an account under no owner goes under "Unassigned".
+2. **Accounts:** `list_accounts` with limit 100, for owner, ARR and renewal date (contract_end_date). Group by owner; an account under no owner goes under "Unassigned".
 3. **Health:** `read_account_health` with account_ids, in batches.
 4. **Window:** the last 7 days unless the user says otherwise.
 5. **Serious signals:** `list_signals` only for At risk accounts and accounts renewing within 90 days; keep `critical` and `warning`.
 6. **Overdue action items:** `list_action_items` without account_id, status `overdue`, then status `open` with due_before today, paging both and removing duplicates.
-7. **What happened:** `search_superbrain` with since set to the window start.
+7. **What happened:** `search_memory` with since set to the window start.
 
 ## What counts
 

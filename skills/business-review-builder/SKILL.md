@@ -22,12 +22,12 @@ A business review is the customer's story of the period, told with their numbers
 - **Every fact has a source** (call, email, ticket, deal, signal, metric). Quote people only word for word, from `list_transcript_quotes` or an email.
 - **Visible accounts only.** You see the accounts this connection can see. Say so when a total or a ranking depends on it.
 - **Never write** an internal id (a UUID), a price, a discount, a date nobody gave you, or a commitment on the customer's behalf. Use only email addresses a tool returned.
-- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `create_or_update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
+- **Change nothing unless asked.** Before any write (`create_task`, `update_task`, `update_signal`), show exactly what you will do and wait for a yes. Nothing here sends email.
 
 ## Read the evidence
 
 1. **Find the account** with `list_accounts`, searching by the name the user gave. Several matches: ask which one. None: say so and stop. **Period:** the user's, else the last full quarter.
-2. **Goals and success criteria:** `list_key_outcomes`, `list_account_deals`, `list_implementation_plans`.
+2. **Goals and success criteria:** `list_key_outcomes`, `list_deals`, `list_implementation_plans`.
 3. **Results:** `list_metrics` with slugs_only and category base_metric or derived, then `list_metric_snapshots` per chosen slug with timeseries and lookback_days counted from today back to the period start. Keep only rows inside the period; show start, end and change.
 4. **Their words:** `list_transcript_quotes` for the account, keeping lines marked as the customer's and dated in the period. No call data: no quotes section, never a paraphrase presented as a quote.
 5. **Risks and open work:** `list_signals`, `list_friction_items`, `list_action_items`, `list_support_tickets` with days set to the period.
